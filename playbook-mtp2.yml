@@ -1,0 +1,29 @@
+---
+- name: Micro-TP n°2
+  hosts: all
+  gather_facts: false
+  become: true
+
+  tasks:
+    - name: Création du groupe info
+      ansible.builtin.group:
+        name: info
+
+    - name: Création du compte bob
+      ansible.builtin.user:
+        name: bob
+        group: users
+        groups: info
+
+    - name: Création du fichier /home/bob/infos.txt avec la ligne 1
+      ansible.builtin.copy:
+        content: |
+          Date de création
+          ================
+        dest: /home/bob/infos.txt
+        owner: bob
+        group: users
+        mode: "0644"
+
+    - name: Ajout de la date à la fin du fichier précédent
+      ansible.builtin.shell: date >> /home/bob/infos.txt
