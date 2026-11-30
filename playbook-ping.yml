@@ -1,0 +1,7 @@
+- name: Acte I du premier Playbook
+  hosts: all
+
+  tasks:
+    - name: Module ping
+      ansible.builtin.ping:
+        data: OK
