@@ -1,0 +1,13 @@
+---
+jours: 5
+stagiaires:
+  - Benjamin
+  - Farrel
+  - Gregory
+  - Marwa
+  - Olivier
+stage:
+  nom: Ansible
+  site: Toulouse
+  mode: Distanciel
+  deb: 2026-11-30
