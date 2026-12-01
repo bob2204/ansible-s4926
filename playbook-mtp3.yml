@@ -47,3 +47,26 @@
         name: firewalld
         state: stopped
         enabled: false
+
+    - name: Installation du paquet redis
+      ansible.builtin.package:
+        name: redis
+        state: present
+
+    - name: Activation et démarrage du service redis
+      ansible.builtin.systemd:
+        name: redis
+        enabled: true
+        state: started
+
+    - name: Reconfiguration de redis
+      ansible.builtin.lineinfile:
+        path: /etc/redis/redis.conf
+        regex: ^bind
+        line: bind *
+        backup: true
+  
+    - name: Redémarrage du service redis
+      ansible.builtin.systemd:
+        name: redis
+        state: restarted
