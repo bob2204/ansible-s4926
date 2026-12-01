@@ -1,8 +1,9 @@
 ---
-- name: Installation Apache2 sur groupe www
+- name: Installation Apache2 sur le groupe www
   hosts: www
   gather_facts: false
   become: true
+  tags: never
 
   tasks:
     - name: Installation du paquet apache2
@@ -11,8 +12,38 @@
         state: present
         update_cache: yes
 
-    - name: Configuration du service
+    - name: Configuration du service apache2
       ansible.builtin.systemd:
         name: apache2
         enabled: true
         state: started
+
+- name: Installation de php-fpm sur le groupe php
+  hosts: php
+  gather_facts: false
+  become: true
+
+  tasks:
+    - name: Installation du paquet php-fpm
+      ansible.builtin.package:
+        name: php-fpm
+        state: present
+        update_cache: yes
+
+    - name: Configuration du service php-fpm
+      ansible.builtin.systemd:
+        name: php-fpm
+        enabled: true
+        state: started
+
+- name: Désactivation du service firewalld sur fedora-cli
+  hosts: fedora-cli
+  gather_facts: false
+  become: true
+
+  tasks:
+    - name: Désactivation du service firewalld
+      ansible.builtin.systemd:
+        name: firewalld
+        state: stopped
+        enabled: false
