@@ -3,9 +3,22 @@
   hosts: all
 
   tasks:
-    - name: Affichage de distvers uniquement si distribution Debian
+    - name: Affichage de distvers uniquement si distribution Debian et Ubuntu, version > 11
       ansible.builtin.debug:
-        msg: "Distvers: {{ distvers }}"
+        msg: "Hostname: {{ ansible_facts.hostname }}"
+      when:
+        - ansible_facts.distribution | lower in ('debian','ubuntu')
+        - ansible_facts.distribution_version | int >= 11
+
+    - name: Block when
+      block:
+        - name: Affichage de distvers uniquement si distribution Debian et Ubuntu, version > 11
+          ansible.builtin.debug:
+            msg: "Distvers: {{ distvers }}"
+
+        - name: Affichage de distvers uniquement si distribution Debian et Ubuntu, version > 11
+          ansible.builtin.debug:
+            msg: "Hostname: {{ ansible_facts.hostname }}"
       when:
         - ansible_facts.distribution | lower in ('debian','ubuntu')
         - ansible_facts.distribution_version | int >= 11
