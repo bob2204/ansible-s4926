@@ -1,0 +1,9 @@
+---
+- name: Présentation du module debug
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Module debug - msg
+      ansible.builtin.debug:
+        msg: "Message"
