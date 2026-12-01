@@ -23,7 +23,19 @@
         - ansible_facts.distribution | lower in ('debian','ubuntu')
         - ansible_facts.distribution_version | int >= 11
 
-    - name: Clause...
+    - name: Clause changed_when
       ansible.builtin.shell: date
       changed_when: false
       tags: shell
+
+    - name: Clause failed_when
+      ansible.builtin.shell: grep joe /etc/passwq
+      changed_when: false
+      register: result
+      failed_when: result.rc | int > 1
+      tags: grep
+
+    - name: Affichage de la variable result
+      ansible.builtin.debug:
+        msg: "{{ result.rc}}"
+      tags: grep
