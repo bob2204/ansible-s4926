@@ -3,8 +3,10 @@
   hosts: all
   gather_facts: false
 
+  vars:
+    stage: Ansible
+
   tasks:
     - name: Module debug - msg
       ansible.builtin.debug:
-        msg: "Message"
-        verbosity: 2
+        var: stage
