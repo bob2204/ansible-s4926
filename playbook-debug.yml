@@ -9,4 +9,4 @@
   tasks:
     - name: Module debug - msg
       ansible.builtin.debug:
-        var: stage
+        msg: "Nom du stage: {{ stage }}"
