@@ -6,6 +6,14 @@
   vars:
     stage: Ansible
 
+  vars_prompt:
+    - name: mouvement
+      prompt: Quelle action effectuer
+      private: false
+    - name: password
+      prompt: Mot de passe
+      private: true
+
   tasks:
     - name: Inclusion de variables
       ansible.builtin.include_vars:
@@ -14,3 +22,11 @@
     - name: Module debug - msg
       ansible.builtin.debug:
         msg: "Jour: {{ jour }}"
+
+    - name: Affichage de la variable www_port 
+      ansible.builtin.debug:
+        msg: "Port www: {{ www_port | default(90) }}"
+
+    - name: Affichage du password
+      ansible.builtin.debug:
+        msg: "Password: {{ password }}"
