@@ -1,0 +1,14 @@
+---
+- name: Découverte des facts
+  hosts: all
+
+  tasks:
+    # Manipulation des facts avec nommage ancienne méthode
+    - name: Affichage du hostname
+      ansible.builtin.debug:
+        msg: "Distribution: {{ ansible_distribution }}-{{ ansible_distribution_version }}"
+
+    # Manipulation des facts avec nommage nouvelle méthode -- ici présentée avec deux syntaxes
+    - name: Affichage du hostname
+      ansible.builtin.debug:
+        msg: "Distribution: {{ ansible_facts['distribution'] }}-{{ ansible_facts.distribution_version }}"
