@@ -1,7 +1,7 @@
 ---
 - name: Installation Apache2 sur le groupe www
   hosts: www
-  gather_facts: false
+  gather_facts: true
   become: true
   tags: never
 
@@ -20,7 +20,7 @@
 
 - name: Installation de php-fpm sur le groupe php
   hosts: php
-  gather_facts: false
+  gather_facts: true
   become: true
 
   tasks:
@@ -38,7 +38,7 @@
 
 - name: Désactivation du service firewalld sur fedora-cli
   hosts: fedora-cli
-  gather_facts: false
+  gather_facts: true
   become: true
 
   tasks:
@@ -67,6 +67,17 @@
         backup: true
       notify:
         - restart_redis
+
+    - name: Reconfiguration de redis
+      ansible.builtin.lineinfile:
+        path: /etc/redis/redis.conf
+        regex: ^#protected-mode
+        line: protected-mode no
+        backup: true
+      notify:
+        - restart_redis
+      tags:
+        - redis
 
     - name: Flush des handlers
       ansible.builtin.meta: flush_handlers
