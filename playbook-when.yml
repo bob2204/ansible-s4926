@@ -1,0 +1,9 @@
+---
+- name: Structures de test
+  hosts: all
+
+  tasks:
+    - name: Affichage de distvers uniquement si distribution Debian
+      ansible.builtin.debug:
+        msg: "Distvers: {{ distvers }}"
+      when: ansible_facts.distribution == 'Debian'
