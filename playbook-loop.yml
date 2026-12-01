@@ -1,12 +1,13 @@
 ---
 - name: Clause loop
   hosts: deby-cli
+  become: true
 
   tasks:
     - name: On itère
-      ansible.builtin.debug:
-        msg: "On tourne..."
+      ansible.builtin.user:
+        name: "{{ item }}"
       loop:
-        - Un
-        - Deux
-        - Trois
+        - bob
+        - curt
+        - joe
