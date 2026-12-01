@@ -1,0 +1,13 @@
+---
+- name: Module set_fact
+  hosts: all
+
+  tasks:
+    - name: Création de la variable distvers
+      ansible.builtin.set_fact:
+        distvers: "{{ ansible_facts.distribution }}-{{ ansible_facts.distribution_version }}"
+
+    - name: Affichage de la variable distvers        
+      ansible.builtin.debug:
+        msg: "distvers: {{ distvers }}"
+
