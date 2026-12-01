@@ -22,3 +22,8 @@
       when:
         - ansible_facts.distribution | lower in ('debian','ubuntu')
         - ansible_facts.distribution_version | int >= 11
+
+    - name: Clause...
+      ansible.builtin.shell: date
+      changed_when: false
+      tags: shell
