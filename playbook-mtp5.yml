@@ -2,8 +2,26 @@
 - name: Micro-TP n°5
   hosts: www
   gather_facts: false
+  become: true
   
   tasks:
     - name: Visualisation de la variable apache_package_name
       ansible.builtin.debug:
         msg: "{{ apache_package_name }}"
+        verbosity: 1
+
+    - name: Visualisation de la variable apache_service_name
+      ansible.builtin.debug:
+        msg: "{{ apache_service_name }}"
+        verbosity: 1
+
+    - name: Installation du paquet pour Apache
+      ansible.builtin.package:
+        name: "{{ apache_package_name }}"
+        state: present
+
+    - name: Activation/démarrage du service
+      ansible.builtin.systemd:
+        name: "{{ apache_service_name }}"
+        enabled: true
+        state: started

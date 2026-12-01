@@ -1,3 +1,5 @@
 ---
 ansible_host: 192.168.56.246
 user: curt
+apache_package_name: httpd
+apache_service_name: httpd
