@@ -65,8 +65,13 @@
         regex: ^bind
         line: bind *
         backup: true
-  
+      notify:
+        - restart_redis
+
+  handlers:
     - name: Redémarrage du service redis
       ansible.builtin.systemd:
         name: redis
         state: restarted
+      listen:
+        - restart_redis
