@@ -68,6 +68,9 @@
       notify:
         - restart_redis
 
+    - name: Flush des handlers
+      ansible.builtin.meta: flush_handlers
+
     - name: Tâche bidon
       ansible.builtin.debug:
         msg: "Fin du playbook"
