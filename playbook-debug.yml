@@ -30,3 +30,7 @@
     - name: Affichage du password
       ansible.builtin.debug:
         msg: "Password: {{ password }}"
+
+    - name: Nom d'inventaire de chaque cible avec la variable magique inventory_hostname
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}"
