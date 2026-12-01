@@ -7,6 +7,10 @@
     stage: Ansible
 
   tasks:
+    - name: Inclusion de variables
+      ansible.builtin.include_vars:
+        file: stage.yml
+
     - name: Module debug - msg
       ansible.builtin.debug:
-        msg: "Nom du stage: {{ stage }}"
+        msg: "Jour: {{ jour }}"
