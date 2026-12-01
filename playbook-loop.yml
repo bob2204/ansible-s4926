@@ -1,0 +1,12 @@
+---
+- name: Clause loop
+  hosts: deby-cli
+
+  tasks:
+    - name: On itère
+      ansible.builtin.debug:
+        msg: "On tourne..."
+      loop:
+        - Un
+        - Deux
+        - Trois
