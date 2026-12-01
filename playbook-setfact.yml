@@ -6,6 +6,7 @@
     - name: Création de la variable distvers
       ansible.builtin.set_fact:
         distvers: "{{ ansible_facts.distribution }}-{{ ansible_facts.distribution_version }}"
+        cacheable: true
 
     - name: Affichage de la variable distvers        
       ansible.builtin.debug:
