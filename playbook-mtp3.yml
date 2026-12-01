@@ -10,7 +10,7 @@
       ansible.builtin.package:
         name: apache2
         state: present
-        update_cache: yes
+        update_cache: true
 
     - name: Configuration du service apache2
       ansible.builtin.systemd:
@@ -28,7 +28,7 @@
       ansible.builtin.package:
         name: php-fpm
         state: present
-        update_cache: yes
+        update_cache: true
 
     - name: Configuration du service php-fpm
       ansible.builtin.systemd:
