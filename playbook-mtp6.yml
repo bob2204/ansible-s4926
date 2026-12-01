@@ -1,0 +1,12 @@
+---
+- name: Micro-TP n°6
+  hosts: all
+
+  tasks:
+    - name: Affiche des interfaces de chaque cible sauf l'interface 'lo'
+      ansible.builtin.debug:
+        msg: "{{ iface }}"
+      loop: "{{ ansible_facts.interfaces }}"
+      loop_control:
+        loop_var: iface
+      when: iface != 'lo'
