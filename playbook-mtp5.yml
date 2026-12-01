@@ -1,0 +1,9 @@
+---
+- name: Micro-TP n°5
+  hosts: www
+  gather_facts: false
+  
+  tasks:
+    - name: Visualisation de la variable apache_package_name
+      ansible.builtin.debug:
+        msg: "{{ apache_package_name }}"
