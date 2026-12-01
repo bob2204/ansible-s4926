@@ -4,10 +4,11 @@
   become: true
 
   tasks:
+    - name: On charge le fichier logins.yml
+      ansible.builtin.include_vars:
+        file: logins.yml
+
     - name: On itère
       ansible.builtin.user:
         name: "{{ item }}"
-      loop:
-        - bob
-        - curt
-        - joe
+      loop: "{{ logins }}"
