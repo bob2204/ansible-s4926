@@ -9,6 +9,9 @@
         file: logins.yml
 
     - name: On itère
-      ansible.builtin.user:
-        name: "{{ item }}"
+      ansible.builtin.debug:
+        msg: "Login n°{{ rang + 1 }}: {{ login }}"
       loop: "{{ logins }}"
+      loop_control:
+        loop_var: login
+        index_var: rang
