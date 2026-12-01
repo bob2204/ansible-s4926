@@ -39,3 +39,28 @@
       ansible.builtin.debug:
         msg: "{{ result.rc}}"
       tags: grep
+
+    - name: Block...rescue...always
+      block:
+        - name: Tâche I
+          ansible.builtin.debug:
+            msg: "Tâche I"
+        - name: Tâche II
+          ansible.builtin.debug:
+            msg: "Tâche II"
+          failed_when: go1|d(false)|bool == true
+      rescue:
+        - name: Tâche de secours
+          ansible.builtin.debug:
+            msg: "On tente de réparer"
+          failed_when: go2|d(false)|bool == true
+      always:
+        - name: Au revoir
+          ansible.builtin.debug:
+            msg: "Goodbye !"
+      tags: rescue
+
+    - name: Tâche de fin
+      ansible.builtin.debug:
+        msg: "Fin de traitement"
+      tags: always
