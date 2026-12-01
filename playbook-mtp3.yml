@@ -68,6 +68,10 @@
       notify:
         - restart_redis
 
+    - name: Tâche bidon
+      ansible.builtin.debug:
+        msg: "Fin du playbook"
+        
   handlers:
     - name: Redémarrage du service redis
       ansible.builtin.systemd:
