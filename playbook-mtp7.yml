@@ -1,9 +1,7 @@
 ---
 - name: Micro-TP n°7
   hosts: all
-
-  vars:
-    test: ko
+  become: true
 
   tasks:
     - name: Chargement du fichier logins2.yml
@@ -23,4 +21,12 @@
       when:
         - item.group is defined
         - item.group != item.login
-      become: true
+
+    - name: Création des utilisateurs définis dans la variable logins
+      ansible.builtin.user:
+        name: "{{ item.login }}"
+        shell: "{{ item.shell }}"
+        home: "{{ item.home }}"
+        group: "{{ (item.group | default(item.login) == item.login) | ternary(omit,item.group) }}"
+        state: present
+      loop: "{{ logins }}"
