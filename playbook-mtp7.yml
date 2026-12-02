@@ -1,0 +1,26 @@
+---
+- name: Micro-TP n°7
+  hosts: all
+
+  vars:
+    test: ko
+
+  tasks:
+    - name: Chargement du fichier logins2.yml
+      ansible.builtin.include_vars:
+        file: logins2.yml
+
+    - name: Affichage de la valeur de la clé group de chaque élément
+      ansible.builtin.debug:
+        msg: "{{ item.group | default(item.login) }}"
+        verbosity: 1
+      loop: "{{ logins }}"
+
+    - name: Création des groupes définis et ne correspondant pas au login
+      ansible.builtin.group:
+        name: "{{ item.group }}"
+      loop: "{{ logins }}"
+      when:
+        - item.group is defined
+        - item.group != item.login
+      become: true
