@@ -1,0 +1,12 @@
+logins:
+  - login: bob
+    shell: /bin/bash
+    home: /home/bob
+    group: devops
+  - login: curt
+    shell: /bin/bash
+    home: /home/curt
+    group: curt
+  - login: pat
+    shell: /bin/bash
+    home: /home/pat
