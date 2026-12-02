@@ -22,11 +22,20 @@
         - item.group is defined
         - item.group != item.login
 
-    - name: Création des utilisateurs définis dans la variable logins
+    - name: Création des utilisateurs définis dans la variable logins sans gestion explicite des groupes
       ansible.builtin.user:
         name: "{{ item.login }}"
         shell: "{{ item.shell }}"
         home: "{{ item.home }}"
-        group: "{{ (item.group | default(item.login) == item.login) | ternary(omit,item.group) }}"
         state: present
       loop: "{{ logins }}"
+
+    - name: Modification des utilisateurs lorsqu'un groupe différent du login est défini
+      ansible.builtin.user:
+        name: "{{ item.login }}"
+        group: "{{ item.group }}"
+      loop: "{{ logins }}"
+      when:
+        - item.group is defined
+        - item.group != item.login
+
