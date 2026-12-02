@@ -1,0 +1,6 @@
+Interfaces réseau:
+{% for iface in ansible_interfaces %}
+{% if iface != 'lo' %}
+- {{ iface }}: {{ ansible_facts[iface].ipv4.address }}
+{% endif %}
+{% endfor %}

@@ -1,0 +1,10 @@
+---
+- name: Micro-TP n°8
+  hosts: all
+
+  tasks:
+    - name: Copie du template ifaces.txt.j2
+      ansible.builtin.template:
+        src: ifaces.txt.j2
+        dest: /tmp/ifaces.txt
+        mode: "0644"
