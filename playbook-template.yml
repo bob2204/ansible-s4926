@@ -1,0 +1,10 @@
+---
+- name: Les templates Ansible
+  hosts: all
+
+  tasks:
+    - name: Template infos.txt.j2
+      ansible.builtin.template:
+        src: infos.txt.j2
+        dest: /tmp/infos.txt
+        mode: "0644"

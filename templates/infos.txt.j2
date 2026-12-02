@@ -1,0 +1,13 @@
+{# Commentaire #}
+Nom de la cible: {{ inventory_hostname }}
+
+{% if ansible_distribution_version == "12.4" %}
+Distribution supportée
+{% else %}
+Distribution non supportée
+{% endif %}
+
+Interfaces réseau:
+{% for iface in ansible_facts.interfaces | sort %}
+- {{ iface }}
+{% endfor %} 
