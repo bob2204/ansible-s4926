@@ -1,0 +1,40 @@
+---
+- name: Quelques filtres
+  hosts: deby-cli
+
+  vars:
+    login: "root:x:0:0:admin:/root:/bin/bash"
+
+  tasks:
+    - name: Transformation d'une chaîne en liste 
+      ansible.builtin.debug:
+        msg: "{{ login | split(':') }}"
+
+    - name: Création d'une variable
+      ansible.builtin.set_fact:
+        login_root: "{{ login | split(':') }}"
+
+    - name: Affichage du cinquième élément
+      ansible.builtin.debug:
+        msg: "{{ login_root[4] }}"
+        #msg: "{{ login_root.4 }}"
+
+    - name: Transformation d'une chaîne en liste et affichage du cinquième élément
+      ansible.builtin.debug:
+        msg: "{{ (login | split(':'))[4] }}"
+
+    - name: Génération d'un mot de passe
+      ansible.builtin.debug:
+        msg: "{{ 'azerty' | password_hash('sha512','UqUa0ZOMrCQ8pdM7') }}"
+      tags: passwd
+
+    - name: Chargement du fichier hobbies.yml
+      ansible.builtin.include_vars:
+        file: hobbies.yml
+      tags: subelements
+
+    - name: Affichage du nom des adherents combiné avec chacun de ses hobbies
+      ansible.builtin.debug:
+        msg: "{{ item.0.nom }} -> {{ item.1 }}"
+      loop: "{{ adherents | subelements('hobbies') }}"
+      tags: subelements

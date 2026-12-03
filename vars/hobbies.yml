@@ -1,0 +1,13 @@
+---
+adherents:
+  - nom: bob
+    ville: Toulouse
+    hobbies:
+      - Cuisine
+      - Escalade
+  - nom: curt
+    ville: Strasbourg
+    hobbies:
+      - Vélo
+      - Randonnée
+      - Running
