@@ -1,0 +1,49 @@
+---
+- name: Micro-TP n°10
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Chargement du fichier logins2.yml
+      ansible.builtin.include_vars:
+        file: logins2.yml
+
+    - name: Affichage de la valeur de la clé group de chaque élément
+      ansible.builtin.debug:
+        msg: "{{ item.group | default(item.login) }}"
+        verbosity: 1
+      loop: "{{ logins }}"
+
+    - name: Création des groupes définis et ne correspondant pas au login
+      ansible.builtin.group:
+        name: "{{ item.group }}"
+      loop: "{{ logins }}"
+      when:
+        - item.group is defined
+        - item.group != item.login
+
+    - name: Création, si besoin, des groupes définis dans les clés groups
+      ansible.builtin.group:
+        name: "{{ item.1 }}"
+        state: present
+      loop: "{{ logins | subelements('groups') }}" 
+
+    - name: Création des utilisateurs définis dans la variable logins sans gestion explicite des groupes
+      ansible.builtin.user:
+        name: "{{ item.login }}"
+        shell: "{{ item.shell }}"
+        home: "{{ item.home }}"
+        password: "{{ item.password | password_hash('sha512', item.login ) }}"
+        groups: "{{ item.groups }}"
+        state: present
+      loop: "{{ logins }}"
+
+    - name: Modification des utilisateurs lorsqu'un groupe différent du login est défini
+      ansible.builtin.user:
+        name: "{{ item.login }}"
+        group: "{{ item.group }}"
+      loop: "{{ logins }}"
+      when:
+        - item.group is defined
+        - item.group != item.login
+
