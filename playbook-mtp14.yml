@@ -1,0 +1,16 @@
+---
+- name: Génération d'une valeur aléatoire
+  hosts: all
+
+  tasks:
+    - name: Avec le filtre random
+      ansible.builtin.debug:
+        msg: "{{ 1000 | random() }}"
+
+    - name: Avec le module Shell
+      ansible.builtin.shell: cat /dev/random | tr -dc "0-9" | head -c 10
+      register: result
+
+    - name: Afficher la valeur et seulement la valeur
+      ansible.builtin.debug:
+        msg: "{{ result.stdout }}"
