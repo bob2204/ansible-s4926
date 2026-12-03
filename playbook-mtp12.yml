@@ -1,0 +1,21 @@
+---
+- name: Micro-TP n°12
+  hosts: all
+
+  tasks:
+    - name: Création du fichier /tmp/hosts sur le pilote
+      ansible.builtin.lineinfile:
+        line: "{{ ansible_facts.enp0s8.ipv4.address }} {{ ansible_facts.hostname }}"
+        dest: /tmp/hosts
+        mode: "0644"
+        create: true
+      delegate_to: localhost
+
+    - name: Fusionner le fichier /tmp/hosts du pilote dans le fichier /etc/hosts de chaque cible
+      ansible.builtin.lineinfile:
+        line: "{{ item }}"
+        dest: /etc/hosts
+        backup: true
+      loop: "{{ lookup('file','/tmp/hosts') | split('\n') }}"
+      become: true
+
