@@ -12,3 +12,21 @@
     - name: Affichage du hostname
       ansible.builtin.debug:
         msg: "Distribution: {{ ansible_facts['distribution'] }}-{{ ansible_facts.distribution_version }}"
+
+    - name: Ancienne écriture
+      ansible.builtin.debug:
+        msg: "{{ ansible_enp0s8 }}"
+
+    - name: Nouvelle écriture - notation []
+      ansible.builtin.debug:
+        msg: "{{ ansible_facts['enp0s8'] }}"
+
+    - name: Nouvelle écriture - notation pointée
+      ansible.builtin.debug:
+        msg: "{{ ansible_facts.enp0s8 }}"
+
+    - name: IP de chaque interface sauf lo
+      ansible.builtin.debug:
+        msg: "{{ item }}: {{ ansible_facts[item].ipv4.address }}"
+      loop: "{{ ansible_interfaces }}"
+      tags: iface
