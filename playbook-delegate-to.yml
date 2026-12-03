@@ -1,0 +1,12 @@
+---
+- name: Notion de délégation
+  hosts: all
+
+  tasks:
+    - name: Création du fichier /tmp/hosts
+      ansible.builtin.lineinfile:
+        line: "{{ ansible_facts.enp0s8.ipv4.address }} {{ ansible_facts.hostname }}"
+        dest: /tmp/hosts
+        mode: "0644"
+        create: true
+      delegate_to: localhost
