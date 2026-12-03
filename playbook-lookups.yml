@@ -1,0 +1,23 @@
+---
+- name: Quelques lookups
+  hosts: deby-cli
+
+  tasks:
+    # Nécessite le module dnspython de Python
+    # pipx inject ansible dnspython
+    - name: Lookup dig -> DNS
+      ansible.builtin.debug:
+        msg: "www.kernel.org: {{ lookup('dig','www.kernel.org') }}"
+
+    - name: Variables d'environnement
+      ansible.builtin.debug:
+        msg: "PATH: {{ lookup('env', 'PATH') }}"
+
+    - name: Lecture du fichier /etc/hosts
+      ansible.builtin.debug:
+        msg: "/tmp/hosts: {{ lookup('file','/tmp/hosts') }}"
+      tags: hosts
+
+    - name: Traitement d'un template
+      ansible.builtin.debug:
+        msg: "{{ lookup('template','templates/infos.txt.j2') | split('\n') }}"
