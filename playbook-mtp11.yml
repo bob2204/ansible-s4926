@@ -1,0 +1,18 @@
+---
+- name: Micro-TP n°11
+  hosts: all
+
+  tasks:
+    - name: Création du fichier /tmp/hosts
+      ansible.builtin.copy:
+        content: | 
+          "{{ ansible_facts.enp0s8.ipv4.address }} {{ ansible_facts.hostname }}"
+        dest: /tmp/hosts
+        mode: "0644"
+
+   #- name: Idem mais en s'appuyant le préfixe IPv 192.168.56.
+   #   ansible.builtin.template:
+   #     src: hosts.j2
+   #     dest: /tmp/hosts
+
+
