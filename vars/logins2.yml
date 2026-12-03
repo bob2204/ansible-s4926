@@ -3,10 +3,21 @@ logins:
     shell: /bin/bash
     home: /home/bob
     group: devops
+    groups:
+      - dev
+    password: azerty
   - login: curt
     shell: /bin/bash
     home: /home/curt
     group: curt
+    groups:
+      - admin
+      - dev
+    password: qwerty
   - login: pat
     shell: /bin/bash
     home: /home/pat
+    groups:
+      - devops
+      - admin
+    password: secret
