@@ -1,0 +1,52 @@
+---
+- name: Acte-I
+  hosts: localhost
+
+  tasks:
+    - name: T1
+      ansible.builtin.debug:
+        msg: T1
+      tags: always
+
+    - name: T2
+      ansible.builtin.debug:
+        msg: T2
+      tags: never
+
+    - name: T3
+      ansible.builtin.debug:
+        msg: T3
+      tags: T3
+
+    - name: T4
+      ansible.builtin.debug:
+        msg: T4
+      tags:
+        - T3
+        - T4
+
+    - name: T5
+      ansible.builtin.debug:
+        msg: T5
+
+- name: Acte-II
+  hosts: localhost
+  tags:
+    - acte-2
+
+  tasks:
+    - name: T1
+      ansible.builtin.debug:
+        msg: T1
+
+    - name: T2
+      ansible.builtin.debug:
+        msg: T2
+
+    - name: T3
+      ansible.builtin.debug:
+        msg: T3
+
+    - name: T4
+      ansible.builtin.debug:
+        msg: T4
