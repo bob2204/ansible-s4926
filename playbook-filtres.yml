@@ -23,6 +23,8 @@
       ansible.builtin.debug:
         msg: "{{ (login | split(':'))[4] }}"
 
+    # Nécessite le module passlib de Python
+    # pipx inject ansible passlib
     - name: Génération d'un mot de passe
       ansible.builtin.debug:
         msg: "{{ 'azerty' | password_hash('sha512','UqUa0ZOMrCQ8pdM7') }}"
