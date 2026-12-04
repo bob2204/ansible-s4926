@@ -1,0 +1,2 @@
+[routeurs]
+arista-1 ansible_host=192.168.56.254 ansible_user=admin ansible_password=secret
