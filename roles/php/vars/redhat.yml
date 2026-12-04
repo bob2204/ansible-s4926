@@ -1,3 +1,5 @@
 ---
 php_package_name: php-fpm
 php_service_name: php-fpm
+php_pdo_package_name: php-pdo
+php_mysql_pdo_package_name: php-mysqlnd

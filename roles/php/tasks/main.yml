@@ -2,6 +2,20 @@
   ansible.builtin.include_vars:
     file: "{{ ansible_facts.os_family | lower }}.yml"
 
+- name: Installation de PDO si demandée
+  ansible.builtin.package:
+    name: "{{ php_pdo_package_name }}"
+    state: present
+  when: php_pdo_enable == true
+  notify: restart_php_fpm
+
+- name: Installation du pilote MySQL pour PDO
+  ansible.builtin.package:
+    name: "{{ php_mysql_pdo_package_name }}"
+    state: present
+  when: php_mysql_pdo_enable == true
+  notify: restart_php_fpm
+
 - name: Reconfiguration de php - part. 1
   ansible.builtin.lineinfile:
     dest: /etc/php-fpm.d/www.conf
