@@ -1,0 +1,6 @@
+---
+nginx_apache_package_name: httpd
+nginx_apache_service_name: httpd
+
+nginx_package_name: nginx
+nginx_service_name: nginx

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/nginx
+
+# Adresse du serveur PHP
+#
+nginx_php_server_addr: 0.0.0.0

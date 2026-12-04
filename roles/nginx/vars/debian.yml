@@ -1,0 +1,5 @@
+nginx_apache_package_name: apache2
+nginx_apache_service_name: apache2
+
+nginx_package_name: nginx
+nginx_service_name: nginx
