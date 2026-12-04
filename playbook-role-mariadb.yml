@@ -1,0 +1,14 @@
+---
+- name: Utilisation du rôle geerlingguy.mysql
+  hosts: deby-cli
+  become: true
+
+  roles:
+    - role: geerlingguy.mysql
+      mysql_databases:
+        - name: stage
+      mysql_users:
+        - name: bob
+          host: '%'
+          password: azerty
+          priv: stage.*:ALL
