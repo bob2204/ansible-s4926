@@ -1,0 +1,17 @@
+- name: Tâche IV du rôle démo
+  ansible.builtin.debug:
+    msg: "Tâche IV du rôle démo"
+  changed_when: true
+  notify: call_h1
+
+- name: Tâche V du rôle démo
+  ansible.builtin.debug:
+    msg: "Tâche V du rôle démo"
+  changed_when: true
+  notify: call_h1
+
+- name: Tâche VI du rôle démo
+  ansible.builtin.debug:
+    msg: "Tâche VI du rôle démo"
+  changed_when: true
+  notify: call_h1

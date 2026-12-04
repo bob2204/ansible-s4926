@@ -1,0 +1,8 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/demo
+
+- name: Handler h1
+  ansible.builtin.debug:
+    msg: "Handler h1 OK"
+  listen: call_h1

@@ -1,0 +1,17 @@
+---
+- name: Utilisation du rôle demo
+  hosts: all
+
+  pre_tasks:
+    - name: Tâche initiale
+      ansible.builtin.debug:
+        msg: "En avant !"
+
+  post_tasks:
+    - name: Tâche initiale
+      ansible.builtin.debug:
+        msg: "Traitement OK"
+
+  roles:
+    - role: demo
+      php_port: 9100

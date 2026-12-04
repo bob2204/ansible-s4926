@@ -1,0 +1,17 @@
+- name: Tâche I du rôle démo
+  ansible.builtin.debug:
+    msg: "Tâche I du rôle démo - PHP port: {{ php_port }}"
+  changed_when: true
+  notify: call_h1
+
+- name: Tâche II du rôle démo
+  ansible.builtin.debug:
+    msg: "Tâche II du rôle démo"
+  changed_when: true
+  notify: call_h1
+
+- name: Tâche III du rôle démo
+  ansible.builtin.debug:
+    msg: "Tâche III du rôle démo"
+  changed_when: true
+  notify: call_h1
