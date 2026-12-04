@@ -1,3 +1,7 @@
+# Cf. https://avd.arista.com/4.9/docs/installation/collection-installation.html
+# pipx inject ansible "pyavd[ansible]"
+# ansible-galaxy collection install arista.avd
+#
 ---
 - name: Test Arista
   hosts: arista-1
