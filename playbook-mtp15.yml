@@ -1,0 +1,29 @@
+---
+- name: Micro-TP n°9
+  hosts: www
+  become: true
+  tags: www
+
+  roles:
+    - role: nginx
+      nginx_php_server_addr: 192.168.56.246
+
+- name: Configuration PHP
+  hosts: php
+  become: true
+  tags: php
+
+  roles:
+    - role: php
+
+- name: Copie des fichiers de site
+  hosts: www,php
+  become: true
+  tags: html
+
+  tasks:
+    - name: Copie
+      ansible.builtin.copy:
+        src: lab-lempnet/html/
+        dest: /var/www/html
+        mode: "0644"
