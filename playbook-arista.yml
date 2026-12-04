@@ -6,3 +6,7 @@
   - name: Gather all legacy facts
     arista.eos.eos_facts:
       gather_subset: all
+
+  - name: Affichage
+    ansible.builtin.debug:
+      var: ansible_facts
