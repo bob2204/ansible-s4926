@@ -7,9 +7,17 @@
   hosts: arista-1
 
   tasks:
+  - name: Merge provided configuration with device configuration.
+    arista.eos.eos_l3_interfaces:
+      config:
+        - name: Ethernet1
+          ipv4:
+            - address: 192.168.50.100/24
+
   - name: Gather all legacy facts
     arista.eos.eos_facts:
       gather_subset: all
+      gather_network_resources: all
 
   - name: Affichage
     ansible.builtin.debug:
