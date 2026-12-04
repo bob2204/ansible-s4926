@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/php
+- name: Redémarrage de php-fpm
+  ansible.builtin.systemd:
+    name: "{{ php_service_name }}"
+    state: restarted
+  listen: restart_php_fpm
